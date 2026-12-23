@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Success | THE BRAND</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="success-container">
+
+    <div class="success-box">
+
+        <div class="success-icon">
+            ✅
+        </div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p>
+            Thank you for shopping with
+            <strong>THE BRAND</strong> ❤️
+        </p>
+
+        <div class="order-info">
+
+
+            <p>
+                <strong>Estimated Delivery :</strong>
+                3 - 5 Business Days 🚚
+            </p>
+
+        </div>
+
+        <div class="success-buttons">
+
+            <a href="orders.html" class="success-btn">
+                📦 View My Orders
+            </a>
+
+            <a href="index.html" class="success-btn">
+                🛍 Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const order =
+JSON.parse(localStorage.getItem("lastOrder"));
+
+if(order){
+
+document.getElementById("order-id").innerText =
+order.orderId;
+
+}
+</script>
+
+</body>
+</html>

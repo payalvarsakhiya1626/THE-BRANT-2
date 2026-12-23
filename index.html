@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BRAND | Luxury Fashion</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/contacts.css">
+</head>
+
+<body>
+
+<header>
+    <h1 class="logo">THE BRAND</h1>
+
+    <div class="nav-center">
+        <input type="text" id="search" placeholder="Search products...">
+        <div id="suggestions"></div>
+    </div>
+
+  <nav id="nav-menu">
+    <a href="index.html" target="_blank" rel="noopener noreferrer">Home</a>
+
+    <a href="man.html" target="_blank" rel="noopener noreferrer">Men's</a>
+
+    <a href="woman.html" target="_blank" rel="noopener noreferrer">Women's</a>
+
+    <a href="kid's.html" target="_blank" rel="noopener noreferrer">Kids</a>
+
+    <a href="contact.html" target="_blank" rel="noopener noreferrer">Contact</a>
+
+    <a href="cart.html" class="cart-btn" target="_blank" rel="noopener noreferrer">
+        🛒 <span id="cart-count">0</span>
+    </a>
+
+    <a href="orders.html" target="_blank" rel="noopener noreferrer">👤</a>
+</nav>
+</header>
+
+<section class="hero">
+
+    <div class="slide active">
+        <div class="hero-content">
+            <h1>NEW ARRIVALS</h1>
+            <p>Discover Premium Fashion Collection</p>
+            <a href="woman.html" class="btn">Shop Now</a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="hero-content">
+            <h1>SUMMER SALE</h1>
+            <p>Up To 50% OFF On Selected Items</p>
+            <a href="man.html" class="btn">Explore</a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="hero-content">
+            <h1>LUXURY STREETWEAR</h1>
+            <p>Style That Defines You</p>
+            <a href="kid's.html" class="btn">View Collection</a>
+        </div>
+    </div>
+
+</section>
+
+<h2 class="section-title">Shop By Category</h2>
+
+<section class="categories">
+    <div class="category">Men's Wear</div>
+    <div class="category">Women's Wear</div>
+    <div class="category">Indian Wear</div>
+    <div class="category">Western Wear</div>
+</section>
+
+<h2 class="section-title">Trending Collection</h2>
+
+<section class="products">
+
+<div class="card" data-category="clothes">
+    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800" alt="">
+    <div class="card-content">
+        <h3>Premium Shirt</h3>
+        <p class="price">₹799</p>
+        <button class="btn add-cart">Add To Cart</button>
+        <button class="buy-now">Buy Now</button>
+    </div>
+</div>
+<div class="card" data-category="clothes">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=800" alt="">
+    <div class="card-content">
+        <h3>Designer Dresses</h3>
+        <p class="price">₹1499</p>
+        <button class="btn add-cart">Add To Cart</button>
+        <button class="buy-now">Buy Now</button>
+    </div>
+</div>
+
+    <div class="card" data-category="clothes">
+    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=800" alt="">
+    <div class="card-content">
+        <h3>Luxury Collection</h3>
+        <p class="price">₹999</p>
+        <button class="btn add-cart">Add To Cart</button>
+        <button class="buy-now">Buy Now</button>
+    </div>
+</div>
+<div class="card" data-category="clothes">
+    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=800" alt="">
+    <div class="card-content">
+        <h3>Stylish Dress </h3>
+        <p class="price">₹1999</p>
+        <button class="btn add-cart">Add To Cart</button>
+        <button class="buy-now">Buy Now</button>
+    </div>
+</div>
+
+</section>
+
+<section class="about">
+    <h2 class="section-title">About THE BRAND</h2>
+    <p>
+        THE BRAND brings together premium Indian and Western fashion.
+        Discover stylish outfits, luxury collections, and modern trends
+        crafted for fashion lovers.
+    </p>
+</section>
+
+
+<footer>
+    <p>© 2026 THE BRAND | All Rights Reserved</p>
+
+    <div class="footer-links">
+        <a href="contact.html">📞 Contact</a>
+        <a href="#">Privacy Policy</a>
+
+        <a href="mailto:payalvarsakhiya@7gmail.com">
+            📧 Gmail
+        </a>
+
+        <a href="https://www.instagram.com/v_p_webdesign_/" target="_blank">
+            📷 Instagram
+        </a>
+    </div>
+</footer>
+
+<div id="toast">✅ Product Added To Cart</div>
+
+<!-- =========================
+     PRODUCT DETAILS POPUP
+========================= -->
+
+<div class="product-popup" id="productPopup">
+
+    <div class="popup-box">
+
+        <span class="close-popup" id="closePopup">&times;</span>
+
+        <div class="popup-left">
+
+            <img id="popup-image" src="" alt="">
+
+        </div>
+
+        <div class="popup-right">
+
+            <h1 id="popup-name"></h1>
+
+  <div class="rating">
+    ⭐⭐⭐⭐⭐
+    <span>(4.9 | 1,245 Reviews)</span>
+</div
+  
+            <h2 id="popup-price"></h2>
+
+            <p class="popup-desc">
+                Premium quality clothing crafted with the finest fabric.
+                Soft, stylish and comfortable for every occasion.
+            </p>
+
+    <h3 id="option-title">Select Size</h3>
+
+            <div class="sizes" id="option-box">
+
+                <button>S</button>
+                <button>M</button>
+                <button>L</button>
+                <button>XL</button>
+
+            </div>
+        <h3 id="color-title">Select Color</h3>
+
+        <div class="colors" id="color-box">
+
+       </div>
+            <h3>Quantity</h3>
+
+            <div class="quantity">
+
+                <button id="minusQty">−</button>
+
+                <span id="qty">1</span>
+
+                <button id="plusQty">+</button>
+
+            </div>
+
+            <div class="delivery">
+
+                🚚 Free Delivery <br>
+                ↩ 7 Days Easy Return <br>
+                ✔ Premium Quality
+
+            </div>
+            <div id="popupError" class="popup-error">
+             Please Select an Option
+            </div>
+            
+
+            <div class="popup-buttons">
+
+                <button id="popupCart">
+                     Add To Cart
+                </button>
+
+                <button id="popupBuy">
+                     Buy Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

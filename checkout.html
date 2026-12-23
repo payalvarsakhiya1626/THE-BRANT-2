@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Checkout | THE BRAND</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">THE BRAND</div>
+<nav id="nav-menu">
+    <a href="index.html" target="_blank" rel="noopener noreferrer">Home</a>
+
+    <a href="man.html" target="_blank" rel="noopener noreferrer">Men's</a>
+
+    <a href="woman.html" target="_blank" rel="noopener noreferrer">Women's</a>
+
+    <a href="kid's.html" target="_blank" rel="noopener noreferrer">Kids</a>
+
+    <a href="contact.html" target="_blank" rel="noopener noreferrer">Contact</a>
+
+    <a href="cart.html" class="cart-btn" target="_blank" rel="noopener noreferrer">
+        🛒 <span id="cart-count">0</span>
+    </a>
+
+    <a href="orders.html" target="_blank" rel="noopener noreferrer">👤</a>
+</nav>
+</header>
+
+<section class="checkout-section">
+
+    <h1 class="checkout-title">
+        🔒 Secure Checkout
+    </h1>
+    <div class="checkout-container">
+
+        <!-- Left Side -->
+
+        <div class="checkout-product">
+
+            <img id="checkout-image" src="" alt="Product">
+
+            <h2 id="checkout-name"></h2>
+
+            <h3 id="checkout-price"></h3>
+            <div class="product-info">
+
+    <div class="info-row">
+        <span>Option</span>
+        <span id="checkout-option">-</span>
+    </div>
+
+    <div class="info-row">
+        <span>Quantity</span>
+        <span id="checkout-qty">1</span>
+    </div>
+
+    <div class="info-row">
+        <span>Availability</span>
+        <span class="stock">✔ In Stock</span>
+    </div>
+
+    <div class="info-row">
+        <span>Delivery</span>
+        <span>🚚 2-4 Days</span>
+    </div>
+
+</div>
+
+        </div>
+        
+
+        <!-- Right Side -->
+
+<form id="checkout-form" novalidate>
+
+    <h2>Customer Details</h2>
+
+    <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="fullname">
+        <small class="field-error"></small>
+    </div>
+
+    <div class="input-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="mobile" maxlength="10">
+          <small class="field-error"></small>
+    </div>
+
+    <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" id="email">
+          <small class="field-error"></small>
+    </div>
+
+    <div class="input-group">
+        <label>Delivery Address</label>
+        <textarea id="address"></textarea>
+          <small class="field-error"></small>
+    </div>
+
+    <div class="row">
+
+        <div class="input-group">
+            <label>City</label>
+            <input type="text" id="city" placeholder="Enter your city">
+              <small class="field-error"></small>
+        </div>
+
+        <div class="input-group">
+            <label>Pincode</label>
+            <input
+                type="text"
+                id="pincode"
+                placeholder="Enter pincode"
+                maxlength="6"
+                inputmode="numeric">
+                  <small class="field-error"></small>
+        </div>
+
+    </div>
+
+            <h2 style="margin-top:25px;color:#D4AF37;">
+    Order Summary
+</h2>
+
+<div class="order-summary">
+
+    <div class="summary-row">
+        <span>Product Price</span>
+        <span id="summary-price">₹0</span>
+    </div>
+
+    <div class="summary-row">
+        <span>Delivery</span>
+        <span style="color:lime;">FREE 🚚</span>
+    </div>
+
+    <div class="summary-row total">
+        <span>Total</span>
+        <span id="summary-total">₹0</span>
+    </div>
+
+</div>
+
+    
+<h2 class="payment-title">Payment Method</h2>
+<div class="checkout-badge">
+    🔒 100% Secure Payment
+</div>
+
+<div class="payment-box">
+<button type="button" id="payment-btn">
+    Select Payment ▼
+</button>
+    <div class="payment-options" id="payment-options">
+
+        <div class="payment-item" data-value="Cash On Delivery">
+            💵 Cash On Delivery
+        </div>
+
+        <div class="payment-item" data-value="UPI Payment">
+            📱 UPI Payment
+        </div>
+
+        <div class="payment-item" data-value="Credit / Debit Card">
+            💳 Credit / Debit Card
+        </div>
+
+    </div>
+
+</div>
+
+<div id="payment-details">
+
+    <!-- UPI -->
+
+    <div id="upi-box" style="display:none;">
+
+     
+<input
+    type="text"
+    id="upi-id"
+    name="upi-id"
+    placeholder="Enter UPI ID"
+    autocomplete="off"
+    maxlength="50"
+    pattern="[A-Za-z0-9._-]+@[A-Za-z0-9.-]+"
+    oninput="this.value = this.value.replace(/[^A-Za-z0-9._@-]/g, '')"
+    required
+>
+
+    </div>
+
+    <!-- Card -->
+
+    <div id="card-box" style="display:none;">
+
+      
+
+<!-- Card Number -->
+<input
+    type="text"
+    id="card-number"
+    name="card-number"
+    placeholder="Card Number"
+    inputmode="numeric"
+    maxlength="19"
+    autocomplete="cc-number"
+    pattern="[0-9 ]{13,19}"
+    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim()"
+    required
+>
+
+<!-- Expiry Date -->
+<input
+    type="text"
+    id="expiry-date"
+    name="expiry-date"
+    placeholder="MM/YY"
+    inputmode="numeric"
+    maxlength="5"
+    autocomplete="cc-exp"
+    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4).replace(/^(.{2})/, '$1/').replace(/\/$/, '')"
+    required
+>
+
+<!-- CVV -->
+<input
+    type="password"
+    id="cvv"
+    name="cvv"
+    placeholder="CVV"
+    inputmode="numeric"
+    maxlength="4"
+    autocomplete="cc-csc"
+    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
+    required
+>
+
+
+    </div>
+
+</div>
+<small id="payment-error" class="field-error"></small>
+
+            <button type="submit" class="place-order" id="placeOrderBtn">
+    Place Order
+</button>
+        </form>
+
+    </div>
+
+
+</section>
+
+<script src="script.js"></script>
+
+
+
+</body>
+</html>
